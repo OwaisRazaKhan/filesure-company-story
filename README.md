@@ -2,6 +2,8 @@
 
 One company's annual filings, turned into a story you can follow in a minute. Built for the FileSure hiring assignment. The company and every figure are fictional.
 
+**Live site:** https://filesure-company-story-gules.vercel.app
+
 ## What it shows
 
 - **Story:** choose a year to see revenue, profit, margin and what was filed.
