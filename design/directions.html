@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FileSure design directions</title>
+<meta name="claude:search" content="Four interactive visual directions for a company filings story, each shown on desktop and phone with its palette and type. Pick a direction with the tabs at the top.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Public+Sans:wght@300;400;500;600&family=Geist:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Hanken+Grotesk:wght@300;400;500;600&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0}
+:root{color-scheme:light}
+body{margin:0;background:#dcdddf;color:#17181a;font:16px/1.55 "Public Sans",system-ui,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,rect:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+h1,h2,h3,p,ul,ol,dl,dd,table{margin:0;padding:0}ul,ol{list-style:none}
+nav.pick{position:sticky;top:0;z-index:9;background:#17181a;color:#fff;display:flex;overflow-x:auto;padding:0 16px}
+nav.pick button{flex:none;background:none;border:0;border-bottom:3px solid transparent;padding:13px 16px 10px;min-height:48px;color:#b9bbc0}
+nav.pick button[aria-selected=true]{color:#fff;border-color:#fff}
+main{max-width:1500px;margin:auto;padding:24px 16px 64px}
+.note{font-size:14px;color:#4b4d52;margin-bottom:16px;max-width:85ch}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 375px;gap:24px;align-items:start}
+@media(max-width:1180px){.stage{grid-template-columns:minmax(0,1fr)}.phone{width:min(375px,100%)}}
+@media(max-width:600px){.desk{display:none}}
+.frame{container-type:inline-size;overflow:hidden;background:var(--bg);color:var(--t);box-shadow:0 1px 2px #0003,0 12px 32px #0002}
+.desk{border-radius:8px}.phone{border-radius:28px}
+.cap{font-size:14px;color:#4b4d52;margin:0 0 8px}
+.spec{background:#fff;border-radius:8px;margin-top:24px;padding:24px;display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:32px}
+@media(max-width:800px){.spec{grid-template-columns:minmax(0,1fr)}}
+.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:12px;margin-top:12px;font-size:13px;line-height:1.35}
+.sw i{display:block;height:52px;border-radius:4px;border:1px solid #0002;margin-bottom:6px}.sw b{display:block;font-weight:500}
+.spec h2{font-size:17px;font-weight:600}
+.type p{margin-top:10px}.type small{display:block;font:13px/1.4 "Public Sans";color:#5b5d62}
+
+/* shared mock parts */
+.m{font-size:16px;line-height:1.5;font-family:var(--body)}
+.num{font-family:var(--nf);font-variant-numeric:tabular-nums lining-nums}
+.dim{color:var(--t2)}.neg{color:var(--neg)}.pos{color:var(--pos)}.warn{color:var(--warn)}
+.chart{position:relative;width:100%}.chart svg{display:block;width:100%;overflow:visible}
+.chart text{font-family:var(--nf);font-size:12px;fill:var(--t2);font-variant-numeric:tabular-nums}
+.chart text.v{fill:var(--t)}.chart text.w{fill:var(--warn)}
+.tip{position:absolute;pointer-events:none;background:var(--t);color:var(--bg);font:13px/1.4 var(--body);padding:8px 10px;border-radius:4px;width:176px;opacity:0;z-index:3}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:var(--r);background:var(--bg2);padding:2px}
+.seg button{border:0;background:none;padding:6px 12px;font-size:14px;border-radius:calc(var(--r) - 2px);min-height:36px;color:var(--t2)}
+.seg button[aria-pressed=true]{background:var(--sf);color:var(--t);box-shadow:0 0 0 1px var(--line)}
+.row{display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap}
+
+/* A */
+.A{--bg:#F7F3EA;--bg2:#EEE8DA;--sf:#FFFDF8;--t:#1C1B18;--t2:#5E594E;--ac:#1F5A41;--ac2:#7A2E3A;--pos:#1F6B4A;--neg:#A3293A;--warn:#8F5A00;--line:#D9D1BF;--body:"Public Sans",sans-serif;--head:"Newsreader",Georgia,serif;--nf:"Public Sans",sans-serif;--r:2px}
+.A .m{padding:0 clamp(18px,5cqw,64px) 40px}
+.A header{display:flex;justify-content:space-between;align-items:baseline;padding:18px 0;border-bottom:1px solid var(--t)}
+.A header b{font:500 22px var(--head)}.A header ul{display:flex;gap:22px;font-size:14px}
+.A h1{font:400 clamp(33px,5.6cqw,62px)/1.04 var(--head);letter-spacing:-.018em;max-width:18ch;margin:clamp(26px,4cqw,48px) 0 16px;text-wrap:balance}
+.A .lead{font:400 clamp(18px,2cqw,21px)/1.45 var(--head);max-width:56ch;color:var(--t2)}
+.A .body{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:44px;margin-top:32px}
+.A h2{font:500 26px/1.15 var(--head)}
+.A dl{border-top:1px solid var(--t)}.A dl div{padding:12px 0;border-bottom:1px solid var(--line)}
+.A dt{font-size:14px;color:var(--t2)}.A dd{font:400 30px/1.15 var(--head);font-variant-numeric:lining-nums}.A dd small{display:block;font:14px/1.4 var(--body);color:var(--t2)}
+.A .iss{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:16px}
+.A .iss li{border-top:1px solid var(--line);padding-top:12px;font-size:15px}.A .iss h3{font:500 20px/1.25 var(--head);margin-bottom:6px}
+.A .iss a{color:var(--ac)}
+@container(max-width:640px){.A header ul{display:none}.A .body,.A .iss{grid-template-columns:minmax(0,1fr);gap:24px}.A dl{display:grid;grid-template-columns:1fr 1fr;column-gap:20px}}
+/* B */
+.B{--bg:#FFFFFF;--bg2:#F6F7F9;--sf:#FFFFFF;--t:#14151A;--t2:#5B5F6B;--ac:#4F46E5;--ac2:#0E9384;--pos:#0B7A5B;--neg:#C8322B;--warn:#9A5B00;--line:#E4E6EB;--body:"Geist",system-ui,sans-serif;--nf:"Geist",system-ui,sans-serif;--r:8px}
+.B .m{display:grid;grid-template-columns:196px minmax(0,1fr)}
+.B aside{background:var(--bg2);border-right:1px solid var(--line);padding:18px 12px;font-size:14px}
+.B aside b{display:block;padding:0 10px 18px;font-size:16px;font-weight:600}
+.B aside li{padding:8px 10px;border-radius:6px;color:var(--t2);display:flex;justify-content:space-between}
+.B aside li.on{background:var(--sf);color:var(--t);font-weight:500;box-shadow:0 0 0 1px var(--line)}
+.B section{padding:22px clamp(16px,2.6cqw,30px) 32px}
+.B h1{font-size:22px;font-weight:600;letter-spacing:-.015em;line-height:1.25}
+.B .kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line);border-radius:8px;margin:20px 0 16px}
+.B .kpi div{padding:14px 16px;border-left:1px solid var(--line);font-size:14px}.B .kpi div:first-child{border-left:0}
+.B .kpi b{display:block;font-size:25px;line-height:1.3;font-weight:600;letter-spacing:-.02em}
+.B .g{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:16px}
+.B .card{border:1px solid var(--line);border-radius:8px;padding:16px}.B h2{font-size:16px;font-weight:600}
+.B .card li{padding:11px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.45}.B .card li b{display:block;font-weight:500;font-size:15px}
+.B .card ul{margin-top:12px}
+@container(max-width:640px){.B .m{grid-template-columns:minmax(0,1fr);padding-bottom:60px;position:relative}.B aside{position:absolute;bottom:0;width:100%;border:0;border-top:1px solid var(--line);padding:6px}.B aside b{display:none}.B aside ul{display:flex}.B aside li{flex:1;justify-content:center;font-size:13px;padding:11px 2px}.B aside li span,.B aside li.x{display:none}.B .kpi{grid-template-columns:1fr 1fr}.B .kpi div:nth-child(3){border-left:0}.B .kpi div:nth-child(n+3){border-top:1px solid var(--line)}.B .g{grid-template-columns:minmax(0,1fr)}}
+/* C */
+.C{--bg:#0B0E13;--bg2:#11161D;--sf:#161C25;--t:#E8ECF2;--t2:#97A1B0;--ac:#3B82F6;--ac2:#22B8CF;--pos:#2FBF8A;--neg:#F2736B;--warn:#E0A93B;--line:#263040;--body:"IBM Plex Sans",sans-serif;--nf:"IBM Plex Mono",monospace;--r:3px}
+.C .m{font-size:14px}
+.C header{display:flex;gap:20px;align-items:center;padding:11px 16px;border-bottom:1px solid var(--line);background:var(--bg2);flex-wrap:wrap}
+.C header b{font-weight:600;font-size:15px}.C header ul{display:flex;gap:18px;color:var(--t2);margin-left:auto}.C header .on{color:var(--t)}
+.C .strip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-bottom:1px solid var(--line)}
+.C .strip div{padding:12px 16px;border-left:1px solid var(--line);color:var(--t2);font-size:13px}.C .strip div:first-child{border:0}
+.C .strip b{display:block;font:500 22px/1.3 var(--nf);color:var(--t);letter-spacing:-.03em}
+.C .g{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr)}
+.C .p{padding:14px 16px;border-bottom:1px solid var(--line)}.C .g>div+div{border-left:1px solid var(--line)}
+.C h2{font-size:14px;font-weight:600}
+.C table{border-collapse:collapse;width:100%;font:13px/1.3 var(--nf);margin-top:8px}.C th{font:400 13px var(--body);color:var(--t2);text-align:right;padding:6px 0}.C td{text-align:right;padding:7px 0;border-top:1px solid var(--line)}.C th:first-child,.C td:first-child{text-align:left}
+.C tr.hot td{background:#e0a93b1c}
+.C .cmp{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);margin:12px 0}
+.C .cmp div{background:var(--sf);padding:10px 12px;color:var(--t2);font-size:13px}.C .cmp b{display:block;font:500 20px/1.35 var(--nf);color:var(--t)}
+.C .ev li{padding:8px 0;border-top:1px solid var(--line);line-height:1.45}
+@container(max-width:640px){.C header ul{display:none}.C .strip{grid-template-columns:1fr 1fr}.C .strip div:nth-child(odd){border-left:0}.C .strip div:nth-child(n+3){border-top:1px solid var(--line)}.C .strip div:last-child{grid-column:1/-1}.C .g{grid-template-columns:minmax(0,1fr)}.C .g>div+div{border-left:0}}
+/* D */
+.D{--bg:#FAF9F7;--bg2:#F0EEEA;--sf:#FFFFFF;--t:#111111;--t2:#67645F;--ac:#3F6183;--ac2:#A38A5B;--pos:#3F7355;--neg:#A8483F;--warn:#8A6420;--line:#E3E0DA;--body:"Hanken Grotesk",sans-serif;--nf:"Hanken Grotesk",sans-serif;--r:20px}
+.D .m{padding:0 clamp(20px,6cqw,76px) 48px}
+.D header{display:flex;justify-content:space-between;padding:24px 0;font-size:15px}.D header b{font-weight:600}
+.D .hero{padding:clamp(28px,5cqw,60px) 0 clamp(20px,3cqw,36px);min-height:clamp(320px,38cqw,390px)}
+.D .big{font-size:clamp(58px,12.5cqw,140px);font-weight:300;letter-spacing:-.05em;line-height:1;white-space:nowrap}
+.D .big i{font:300 .78em 'Public Sans',sans-serif;margin-right:.04em}.D .big small{font-size:.3em;letter-spacing:-.02em;margin-left:.25em}
+.D .big.none{font-size:clamp(42px,8cqw,90px);white-space:normal}
+.D .hero p{font-size:clamp(18px,2.1cqw,23px);line-height:1.42;max-width:40ch;margin-top:20px;font-weight:400}
+.D .yrs{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));margin-top:4px}
+.D .yrs button{border:0;border-top:1px solid var(--line);background:none;padding:12px 0;font-size:14px;color:var(--t2);min-height:48px}
+.D .yrs button[aria-pressed=true]{color:var(--t);font-weight:600;border-top:2px solid var(--t)}
+.D .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:48px}
+.D .three h3{font-size:19px;font-weight:500;line-height:1.3;margin-bottom:6px}.D .three p{color:var(--t2);font-size:15px}
+.D h2{font-size:28px;font-weight:400;letter-spacing:-.02em;margin-top:52px}
+@container(max-width:640px){.D .three{grid-template-columns:minmax(0,1fr);gap:24px;margin-top:22px}.D .yrs button{font-size:12px}.D header span{display:none}}
+</style></head><body>
+<nav class="pick" role="tablist" aria-label="Design direction"></nav>
+<main>
+<p class="note">Design mockups, not the application. The company and figures come from filings.json, which says they are made up. Try “As filed” on the charts: it shows what happens when the filings are taken at face value. In D, choose a year.</p>
+<div class="stage"><div><p class="cap">Desktop</p><div class="frame desk"></div></div><div><p class="cap">Phone, 375 px</p><div class="frame phone"></div></div></div>
+<div class="spec"></div>
+</main>
+<script>{
+// lakhs. rev/pro = value used; f* = literal filed value where different
+const Y=[
+{y:'FY17',l:'2016-17',rev:18.4,pro:-3.1,id:'S1014',s:'The first accounts. They cover under nine months, because the company was incorporated in July 2016.'},
+{y:'FY18',l:'2017-18',rev:96.4,pro:4.1,id:'S1042',s:'The first full year, and the first profit: ₹4.1 lakh.'},
+{y:'FY19',l:'2018-19',rev:214.7,pro:18.2,id:'S1081',s:'Revenue more than doubled. The company also raised ₹45 lakh by issuing shares.'},
+{y:'FY20',l:'2019-20',rev:198.3,pro:-22.6,id:'S1129',s:'Revenue fell 7.6% and a profit became a loss of ₹22.6 lakh. The filings do not say why.'},
+{y:'FY21',l:'2020-21',rev:null,pro:null,s:'The file has no accounts for this year. We leave the gap open instead of guessing.'},
+{y:'FY22',l:'2021-22',rev:412.9,pro:29.8,id:'S1171',s:'Back in profit, with revenue about double that of two years earlier. These are the revised accounts.'},
+{y:'FY23',l:'2022-23',rev:638,pro:54,id:'S1204',s:'Revenue grew 54.5% and profit reached ₹54 lakh.'},
+{y:'FY24',l:'2023-24',rev:891,pro:77,frev:8.91,fpro:.77,id:'S1239',est:1,s:'Filed as 8.91 “lakhs”. We read it as crores, because the literal figure would mean a 98.6% collapse for one year.'},
+{y:'FY25',l:'2024-25',rev:1124.6,pro:102.3,id:'S1266',s:'The highest revenue and profit on record. Profit passed ₹1 crore for the first time.'}];
+const fmt=n=>n==null?'—':(n<0?'−':'')+Math.abs(n).toLocaleString('en-IN',{maximumFractionDigits:2});
+const seg='<div class="seg"><button data-mode="used" aria-pressed="true">Corrected</button><button data-mode="filed" aria-pressed="false">As filed</button></div>';
+const ch=(k,kind,h,ph)=>`<div class="chart" data-k="${k}" data-kind="${kind}" data-h="${h}" data-ph="${ph||h}"></div>`;
+const V={
+A:{n:'Financial editorial',h:()=>`<div class="m"><header><b>FileSure</b><ul><li>The story</li><li>Year by year</li><li>Problems found</li><li>Source filings</li></ul></header>
+<h1>One bad year, one missing year, then ₹11 crore</h1>
+<p class="lead">Tarangini Packaging lost ₹22.6 lakh in 2019-20. Its next accounts on file show it back in profit, and by 2024-25 revenue had reached ₹11.25 crore.</p>
+<div class="body"><div><div class="row"><h2>Revenue, ₹ lakh</h2>${seg}</div>${ch('rev','col',330,250)}<h2 style="margin-top:28px">Profit or loss, ₹ lakh</h2>${ch('pro','col',170,150)}</div>
+<dl><div><dt>Revenue, 2024-25</dt><dd>₹11.25 cr<small>Up 26.2% on the year</small></dd></div><div><dt>Profit, 2024-25</dt><dd>₹1.02 cr<small>Up from ₹77 lakh</small></dd></div><div><dt>Profit margin</dt><dd>9.1%<small>Best on record</small></dd></div><div><dt>Loan on file</dt><dd>₹1.2 cr<small>Repayment on file, but the dates conflict</small></dd></div></dl></div>
+<h2 style="margin-top:44px">Problems in the filings</h2><ul class="iss"><li><h3>A figure 100 times too small</h3><p>2023-24 revenue is filed as 8.91 lakh. The years either side point to 8.91 crore. <a>Filing S1239</a></p></li><li><h3>A loan repaid before it was registered</h3><p>Same lender and amount, but the repayment was filed 204 days before the loan. <a>Filings S1102, S1190</a></p></li><li><h3>A year with no accounts</h3><p>Nothing covers 2020-21, the year a director was replaced. <a>S1130, S1131</a></p></li></ul></div>`},
+B:{n:'Modern fintech SaaS',h:()=>`<div class="m"><aside><b>FileSure</b><ul><li class="on">Overview</li><li>Timeline</li><li>Problems</li><li class="x">Ratios</li><li>Filings <span>19</span></li></ul></aside>
+<section><div class="row"><div><h1>Tarangini Packaging Private Limited</h1><p class="dim" style="font-size:14px">Incorporation filed 11 July 2016. Accounts on file for 8 of 9 years.</p></div></div>
+<div class="kpi"><div><span class="dim">Revenue, FY25</span><b>₹11.25 cr</b><span class="pos">↑ 26.2%</span> <span class="dim">vs FY24</span></div><div><span class="dim">Profit, FY25</span><b>₹1.02 cr</b><span class="pos">↑ 32.9%</span> <span class="dim">vs FY24</span></div><div><span class="dim">Profit margin</span><b>9.1%</b><span class="pos">↑ 0.5 pts</span> <span class="dim">vs FY24</span></div><div><span class="dim">Worst year</span><b>FY20</b><span class="neg">₹22.6 lakh loss</span></div></div>
+<div class="g"><div class="card"><div class="row"><div><h2>Revenue</h2><span class="dim" style="font-size:14px">₹ lakh</span></div>${seg}</div>${ch('rev','line',250,210)}<h2 style="margin-top:16px">Profit or loss</h2><span class="dim" style="font-size:14px">₹ lakh</span>${ch('pro','col',140)}</div>
+<div class="card"><h2>Needs attention</h2><ul><li><b>FY24 unit looks wrong</b><span class="dim">Filed as 8.91 lakhs, read as crores. S1239</span></li><li><b>Loan dates conflict</b><span class="dim">Repayment filed 204 days before the loan. S1190</span></li><li><b>FY21 accounts missing</b><span class="dim">Left blank, not estimated.</span></li><li><b>FY22 accounts revised</b><span class="dim">Revenue up ₹10 lakh, profit down ₹1.7 lakh. S1171</span></li><li><b>S1081 appears twice</b><span class="dim">Same filing in two date formats. Counted once.</span></li></ul></div></div></section></div>`},
+C:{n:'Dark institutional',h:()=>`<div class="m"><header><b>FileSure</b><span>Tarangini Packaging Pvt Ltd</span><ul><li class="on">Summary</li><li>Timeline</li><li>Exceptions</li><li>Filings</li></ul></header>
+<div class="strip"><div>Revenue FY25, ₹ lakh<b>1,124.6</b><span class="pos">+26.2%</span></div><div>Profit FY25, ₹ lakh<b>102.3</b><span class="pos">+32.9%</span></div><div>Margin FY25<b>9.10%</b><span class="pos">+0.46 pts</span></div><div>Revenue CAGR FY18–25<b>42.0%</b>7 years</div><div>Years without accounts<b class="warn">1</b>FY21</div></div>
+<div class="g"><div><div class="p"><div class="row"><h2>Revenue, ₹ lakh</h2>${seg}</div>${ch('rev','col',210,190)}</div><div class="p"><h2>Year ledger, ₹ lakh</h2><table><thead><tr><th>Year</th><th>Revenue</th><th>Profit</th><th>Margin</th><th>Filing</th></tr></thead><tbody>${Y.map(d=>`<tr class="${d.est?'hot':''}"><td>${d.y}</td><td>${d.rev==null?'—':d.rev.toLocaleString('en-IN',{minimumFractionDigits:1})}</td><td class="${d.pro<0?'neg':''}">${d.pro==null?'—':fmt(d.pro)}</td><td>${d.rev==null?'—':fmt(+(d.pro/d.rev*100).toFixed(1))+'%'}</td><td class="${d.id?'dim':'warn'}">${d.id||'none'}</td></tr>`).join('')}</tbody></table></div></div>
+<div><div class="p"><h2>Exception: unit of S1239</h2><p class="dim">Accounts for FY24, filed 30 Oct 2024</p><div class="cmp"><div>As filed<b>8.91 lakh</b><span class="neg">−98.6% on FY23</span></div><div>Value used<b>891 lakh</b><span class="pos">+39.7% on FY23</span></div></div><ul class="ev"><li>FY23 was 638 lakh and FY25 was 1,124.6 lakh. Only the crore reading sits between them.</li><li>Margin is 8.64% under either unit, so it cannot settle the question.</li><li class="warn">Inferred, not confirmed. The original document should be checked.</li></ul></div>
+<div class="p"><h2>Other exceptions</h2><ul class="ev" style="margin-top:8px"><li>S1190: repayment filed 204 days before the loan</li><li>S1171: FY22 accounts revised, profit cut by 1.7 lakh</li><li>S1081: duplicate record, two date formats</li><li>FY21: no accounts on file</li></ul></div></div></div></div>`},
+D:{n:'Minimal luxury',h:()=>`<div class="m"><header><b>FileSure</b><span class="dim">Tarangini Packaging Private Limited</span></header><div class="hero"></div>${ch('rev','quiet',130,110)}<div class="yrs">${Y.map((d,i)=>`<button data-i="${i}" aria-label="${d.l}">${d.y}</button>`).join('')}</div>
+<h2>Three things the filings don’t tell you plainly</h2><div class="three"><div><h3>2023-24 looks filed in the wrong unit</h3><p>8.91 lakh fits its neighbours only if it means 8.91 crore. We show that reading and keep the original beside it.</p></div><div><h3>A loan was repaid before it was registered</h3><p>Same lender, same ₹1.2 crore, but the repayment was filed 204 days earlier. We flag it and don’t guess the right date.</p></div><div><h3>One year is missing</h3><p>There are no accounts for 2020-21. Growth across the gap is stated over two years.</p></div></div></div>`}};
+const names=['Primary background','Secondary background','Surface','Primary text','Secondary text','Primary accent','Secondary accent','Positive','Negative','Warning','Border'],vars=['bg','bg2','sf','t','t2','ac','ac2','pos','neg','warn','line'];
+const T={A:['Newsreader 400/500','Public Sans 400/600','Public Sans, tabular figures','400 58px/1.04 Newsreader','500 24px Newsreader'],B:['Geist 600','Geist 400/500','Geist, tabular figures','600 32px/1.15 Geist','600 20px Geist'],C:['IBM Plex Sans 600','IBM Plex Sans 400','IBM Plex Mono 400/500','600 26px/1.2 "IBM Plex Sans"','600 17px "IBM Plex Sans"'],D:['Hanken Grotesk 300','Hanken Grotesk 400','Hanken Grotesk, tabular figures','300 58px/1 "Hanken Grotesk"','400 26px "Hanken Grotesk"']};
+
+function draw(el){
+ const W=el.clientWidth;if(!W)return;const k=el.dataset.k,kind=el.dataset.kind,small=W<420,H=+(small?el.dataset.ph:el.dataset.h),mode=el.closest('.frame').dataset.mode||'used',sel=+(el.closest('.frame').dataset.i??8);
+ const val=d=>mode=='filed'&&d['f'+k]!=null?d['f'+k]:d[k],max=k=='rev'?1124.6:102.3,min=k=='rev'?0:-22.6;
+ const top=22,bot=kind=='quiet'?8:26,extra=min<0?18:0,sc=(H-top-bot-extra)/(max-min),y0=top+max*sc,bw=W/9,cx=i=>bw*(i+.5),yy=v=>y0-v*sc;let s='';
+ if(kind=='col'){const w=Math.min(bw*.62,k=='rev'?46:34);
+  Y.forEach((d,i)=>{const v=val(d);if(v==null){s+=`<rect x="${cx(i)-w/2}" y="${y0-34}" width="${w}" height="34" fill="none" stroke="var(--t2)" stroke-dasharray="3 3"/><text x="${cx(i)}" y="${y0-42}" text-anchor="middle">${small?'None':'Not on file'}</text>`;return}
+   const h=Math.max(Math.abs(v)*sc,1.5),r=Math.min(3,h/2),x=cx(i)-w/2,up=v>=0,fl=d.est?'var(--warn)':up?'var(--ac)':'var(--neg)';
+   s+=up?`<path d="M${x} ${y0}V${y0-h+r}q0 ${-r} ${r} ${-r}H${x+w-r}q${r} 0 ${r} ${r}V${y0}z" fill="${fl}"/>`:`<path d="M${x} ${y0}V${y0+h-r}q0 ${r} ${r} ${r}H${x+w-r}q${r} 0 ${r} ${-r}V${y0}z" fill="${fl}"/>`;
+   s+=`<text class="v" x="${cx(i)}" y="${up?y0-h-7:y0+h+14}" text-anchor="middle">${small&&Math.abs(v)>=10?fmt(Math.round(v)):fmt(v)}</text>`});
+  s+=`<line x1="0" x2="${W}" y1="${y0}" y2="${y0}" stroke="var(--t2)"/>`}
+ else{const seg=[[0,1,2,3],[5,6,7,8]],q=kind=='quiet',col=q?'var(--ac)':'var(--ac)';
+  if(!q)[0,400,800].forEach(t=>s+=`<line x1="0" x2="${W}" y1="${yy(t)}" y2="${yy(t)}" stroke="var(--line)"/>`);
+  seg.forEach(a=>{const p=a.map(i=>`${cx(i)} ${yy(val(Y[i]))}`).join('L');if(!q)s+=`<path d="M${cx(a[0])} ${y0}L${p}L${cx(a[3])} ${y0}z" fill="var(--ac)" opacity=".09"/>`;s+=`<path d="M${p}" fill="none" stroke="${col}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`});
+  if(!q)s+=`<text x="${cx(4)}" y="${y0-10}" text-anchor="middle">${small?'None':'No accounts'}</text>`;
+  Y.forEach((d,i)=>{const v=val(d);if(q){if(i==sel)s+=v==null?`<line x1="${cx(i)}" x2="${cx(i)}" y1="${top}" y2="${y0}" stroke="var(--ac2)" stroke-width="2"/>`:`<circle cx="${cx(i)}" cy="${yy(v)}" r="7" fill="var(--ac2)" stroke="var(--bg)" stroke-width="3"/>`;return}
+   if(v==null)return;s+=`<circle cx="${cx(i)}" cy="${yy(v)}" r="5" fill="${d.est?'var(--warn)':'var(--ac)'}" stroke="var(--sf)" stroke-width="2"/>`;if([3,5,7,8].includes(i))s+=`<text class="v" x="${i==8?W:i==3?cx(i):cx(i)-9}" y="${yy(v)-(i==8||i==3?11:6)}" text-anchor="${i==3?'middle':'end'}">${small?fmt(Math.round(v)):fmt(v)}</text>`})}
+ if(kind!='quiet')Y.forEach((d,i)=>s+=`<text x="${cx(i)}" y="${H-5}" text-anchor="middle">${small?d.y.slice(2):d.y}</text>`);
+ Y.forEach((d,i)=>s+=`<rect data-h="${i}" x="${bw*i}" y="0" width="${bw}" height="${H}" fill="transparent"/>`);
+ el.innerHTML=`<svg height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${k=='rev'?'Revenue':'Profit or loss'} by year in lakh rupees">${s}</svg><div class="tip"></div>`;
+ const tip=el.lastChild;el.onpointermove=e=>{const i=e.target.dataset?.h;if(i==null||kind=='quiet')return;const d=Y[i],v=val(d);tip.innerHTML=`${d.l}<br>${v==null?'No accounts on file':(k=='rev'?'Revenue':v<0?'Loss':'Profit')+' ₹'+fmt(Math.abs(v))+' lakh<br>Filing '+d.id+(d.est?(mode=='filed'?', unit as filed':', unit corrected'):'')}`;tip.style.cssText=`opacity:1;top:0;left:${Math.max(0,Math.min(W-176,cx(+i)+(i>4?-176-bw/2:bw/2)))}px`};el.onpointerleave=()=>tip.style.opacity=0}
+const ro=new ResizeObserver(es=>es.forEach(e=>draw(e.target)));
+function year(f,i){f.dataset.i=i;const d=Y[i],h=f.querySelector('.hero');h.innerHTML=d.rev==null?`<div class="dim">${d.l}</div><div class="big none">No accounts on file</div><p>${d.s}</p>`:`<div class="dim">Revenue, ${d.l}</div><div class="big num"><i>₹</i>${d.rev>=100?(d.rev/100).toFixed(2)+'<small>crore</small>':fmt(d.rev)+'<small>lakh</small>'}</div><p>${d.s}</p>`;f.querySelectorAll('.yrs button').forEach((b,j)=>b.setAttribute('aria-pressed',j==i));f.querySelectorAll('.chart').forEach(draw)}
+const pick=document.querySelector('.pick');
+pick.innerHTML=Object.keys(V).map(k=>`<button role="tab" data-v="${k}">${k}. ${V[k].n}</button>`).join('');
+function show(k){ro.disconnect();pick.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v==k));
+ document.querySelectorAll('.frame').forEach(f=>{f.className='frame '+(f.classList.contains('phone')?'phone ':'desk ')+k;f.dataset.mode='used';f.innerHTML=V[k].h();if(k=='D')year(f,8);f.querySelectorAll('.chart').forEach(c=>ro.observe(c))});
+ const cs=getComputedStyle(document.querySelector('.phone')),t=T[k];
+ document.querySelector('.spec').innerHTML=`<div><h2>Colour</h2><div class="sw">${vars.map((v,i)=>{const c=cs.getPropertyValue('--'+v).trim();return`<div><i style="background:${c}"></i><b>${names[i]}</b>${c}</div>`}).join('')}</div></div><div class="type"><h2>Type</h2><p style='font:${t[3]}'>A clear record</p><small>Headings: ${t[0]}</small><p style='font:${t[4]}'>What changed in 2019-20</p><small>Section titles</small><p class="${k}" style="font:400 16px/1.5 ${cs.getPropertyValue('--body').replace(/"/g,"'")}">Revenue fell 7.6% and profit turned into a loss.</p><small>Body: ${t[1]}</small><p style="font:500 24px ${cs.getPropertyValue('--nf').replace(/"/g,"'")};font-variant-numeric:tabular-nums">₹1,124.6 &nbsp; −22.6 &nbsp; 9.10%</p><small>Figures: ${t[2]}</small></div>`}
+pick.onclick=e=>{const v=e.target.dataset.v;if(v){history.replaceState(null,'','#'+v);show(v);scrollTo(0,0)}};
+document.querySelector('.stage').onclick=e=>{const b=e.target.closest('button');if(!b)return;const f=b.closest('.frame');if(b.dataset.i)year(f,+b.dataset.i);if(b.dataset.mode){f.dataset.mode=b.dataset.mode;b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x==b));f.querySelectorAll('.chart').forEach(draw)}};
+show(V[location.hash.slice(1)]?location.hash.slice(1):'A');
+document.fonts?.ready.then(()=>document.querySelectorAll('.chart').forEach(draw));
+}</script></body></html>
